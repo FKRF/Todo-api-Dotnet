@@ -10,40 +10,40 @@ public class TodoController : ControllerBase
     private static readonly List<TodoItem> _todoItems = new();
 
     [HttpGet]
-    public ActionResult<List<TodoItem>> Get()
+    public IActionResult GetAll()
     {
         return Ok(_todoItems);
     }
 
     [HttpGet("{id}")]
-    public ActionResult<TodoItem> GetById(Guid id)
+    public IActionResult GetById(Guid id)
     {
         var todoItem = _todoItems.FirstOrDefault(x => x.Id == id);
         return todoItem == null ? NotFound() : Ok(todoItem);
     }
 
     [HttpPost]
-    public ActionResult<TodoItem> Create([FromBody] TodoItem newTodoItem)
+    public IActionResult Create([FromBody] TodoItem newTodoItem)
     {
         _todoItems.Add(newTodoItem);
         return CreatedAtAction(nameof(GetById), new { id = newTodoItem.Id}, newTodoItem);
     }
 
     [HttpPut("{id}")]
-    public ActionResult<TodoItem> Update(Guid id, [FromBody] TodoItem newTodoItem)
+    public IActionResult Update(Guid id, [FromBody] TodoItem updatedTodoItem)
     {
         var todoItem = _todoItems.FirstOrDefault(x => x.Id == id);
         if (todoItem == null)
             return NotFound();
-        todoItem.Title = newTodoItem.Title;
-        // todoItem.Description = newTodoItem.Description;
-        // todoItem.IsDone = newTodoItem.IsDone;
+        todoItem.Title = updatedTodoItem.Title;
+        // todoItem.Description = updatedTodoItem.Description;
+        // todoItem.IsDone = updatedTodoItem.IsDone;
 
         return NoContent();
     }
 
     [HttpDelete("{id}")]
-    public ActionResult Delete(Guid id)
+    public IActionResult Delete(Guid id)
     {
         var todoItem = _todoItems.FirstOrDefault(x => x.Id == id);
         if (todoItem == null)
